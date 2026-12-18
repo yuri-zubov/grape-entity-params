@@ -72,7 +72,7 @@ module Grape
         end
 
         def create(params_scope)
-          params_scope.send(entity.validation_method, entity.key, documentation)
+          params_scope.send(entity.validation_method, entity.key, **documentation)
         end
 
         private
@@ -87,7 +87,7 @@ module Grape
       class ParamGroup < Grape::Entity::Params::BaseParam
         def create(params_scope)
           descendents = children
-          params_scope.send(entity.validation_method, entity.key, documentation) do |new_param_scope|
+          params_scope.send(entity.validation_method, entity.key, **documentation) do |new_param_scope|
             descendents.call(new_param_scope)
           end
         end
